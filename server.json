@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/veracode-mcp",
+  "title": "Veracode MCP",
+  "description": "Token-efficient MCP server for Veracode AppSec applications, SAST/DAST findings, policies, and SCA.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/veracode-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "veracode-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
