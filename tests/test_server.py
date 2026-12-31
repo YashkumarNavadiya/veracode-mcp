@@ -5,7 +5,7 @@ from veracode_mcp.server import TOOLS, handle_rpc_request
 
 
 def test_veracode_mocked():
-    assert len(TOOLS) == 4
+    assert len(TOOLS) == 5
     os.environ["VERACODE_API_ID"] = "00112233"
     os.environ["VERACODE_API_KEY"] = "00112233445566778899aabbccddeeff"
     mock_resp = MagicMock()

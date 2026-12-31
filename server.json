@@ -34,6 +34,30 @@
           "description": "Configuration value for VERACODE_API_URL",
           "isRequired": false,
           "isSecret": false
+        },
+        {
+          "name": "VERACODE_OAUTH_CLIENT_ID",
+          "description": "OAuth 2.1 + PKCE client ID for optional SSO login",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "VERACODE_OAUTH_AUTH_URL",
+          "description": "OAuth 2.1 authorization endpoint URL",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "VERACODE_OAUTH_TOKEN_URL",
+          "description": "OAuth 2.1 token endpoint URL",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "VERACODE_OAUTH_TOKEN",
+          "description": "Direct OAuth Bearer token (optional)",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }
