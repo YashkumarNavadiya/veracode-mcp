@@ -16,5 +16,10 @@ dependencies = []
 [project.scripts]
 veracode-mcp = "veracode_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/veracode-mcp"
+Repository = "https://github.com/YashkumarNavadiya/veracode-mcp"
+Issues = "https://github.com/YashkumarNavadiya/veracode-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]

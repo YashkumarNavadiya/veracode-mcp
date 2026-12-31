@@ -194,6 +194,8 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     method = req.get("method")
     if method == "notifications/initialized":
         return None
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}, "prompts": {}, "resources": {}}, "serverInfo": {"name": "veracode-mcp", "version": "0.1.0"}}}
     if method == "tools/list":
