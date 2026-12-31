@@ -17,50 +17,85 @@ from typing import Any
 logger = logging.getLogger("veracode_mcp")
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("veracode_status", "Check Veracode API connectivity and HMAC auth", {}),
-    _tool(
-        "veracode_appsec",
-        "AppSec ops: list_applications, get_application, list_findings, list_sandboxes, list_scans, list_policies, get_summary_report",
-        {
-            "action": {
-                "type": "string",
-                "enum": [
-                    "list_applications",
-                    "get_application",
-                    "list_findings",
-                    "list_sandboxes",
-                    "list_scans",
-                    "list_policies",
-                    "get_summary_report",
-                ],
+    {
+        "name": "veracode_status",
+        "description": "Check Veracode API connectivity and HMAC auth",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "veracode_appsec",
+        "description": "AppSec ops: list_applications, get_application, list_findings, list_sandboxes, list_scans, list_policies, get_summary_report",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list_applications",
+                        "get_application",
+                        "list_findings",
+                        "list_sandboxes",
+                        "list_scans",
+                        "list_policies",
+                        "get_summary_report"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
             },
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "veracode_sca",
-        "Agent-based SCA ops: list_workspaces, list_projects, list_sca_issues",
-        {
-            "action": {"type": "string", "enum": ["list_workspaces", "list_projects", "list_sca_issues"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "veracode_batch",
-        "Execute multiple veracode_appsec or veracode_sca steps in one MCP call",
-        {"steps": {"type": "array", "items": {"type": "object"}}},
-        ["steps"],
-    ),
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "veracode_sca",
+        "description": "Agent-based SCA ops: list_workspaces, list_projects, list_sca_issues",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list_workspaces",
+                        "list_projects",
+                        "list_sca_issues"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "veracode_batch",
+        "description": "Execute multiple veracode_appsec or veracode_sca steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
+    }
 ]
 
 

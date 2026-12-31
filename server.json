@@ -15,7 +15,27 @@
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "VERACODE_API_ID",
+          "description": "Configuration value for VERACODE_API_ID",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "VERACODE_API_KEY",
+          "description": "Configuration value for VERACODE_API_KEY",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "VERACODE_API_URL",
+          "description": "Configuration value for VERACODE_API_URL",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }
