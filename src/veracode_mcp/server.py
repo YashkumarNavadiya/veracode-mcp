@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import argparse
 import json
 import logging
 import os
@@ -14,6 +15,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+from veracode_mcp.http_transport import serve_http
 
 from veracode_mcp.oauth_pkce import TokenStore, is_token_expired, login_with_pkce, refresh_access_token
 
@@ -279,6 +282,14 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(add_help=True)
+    parser.add_argument("--http", action="store_true", help="Run Streamable HTTP transport instead of stdio")
+    parser.add_argument("--host", default=os.environ.get("MCP_HTTP_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MCP_HTTP_PORT", "8000")))
+    args, _ = parser.parse_known_args()
+    if args.http or os.environ.get("MCP_TRANSPORT", "").strip().lower() == "http":
+        serve_http(server_name="veracode-mcp", tools_count=len(TOOLS), rpc_handler=handle_rpc_request, host=args.host, port=args.port)
+        return
     logging.basicConfig(stream=sys.stderr, level=getattr(logging, os.environ.get("LOG_LEVEL", "WARNING").upper(), logging.WARNING))
     for line in sys.stdin:
         raw = line.strip()
